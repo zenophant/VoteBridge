@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoteBridge Admin</title>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="googlebot" content="noindex,nofollow">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0c2049">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div id="login" class="login hidden">
+  <aside class="login-side">
+    <img class="login-side-logo" src="VoteBridge_logo_v2_white.png" alt="VoteBridge">
+    <div>
+      <h2>Admin dashboard</h2>
+      <p>Review accessibility reports from voters, check the evidence, and follow each case until it is fixed.</p>
+      <ul class="login-points">
+        <li>Reports that arrive on WhatsApp</li>
+        <li>Photos and notes from the field</li>
+        <li>Every decision recorded and traceable</li>
+      </ul>
+    </div>
+    <p class="login-side-foot">Authorised staff only. Sign-ins and changes are logged.</p>
+  </aside>
+  <main class="login-main">
+    <div class="login-panel">
+      <img class="login-logo-m" src="VoteBridge_logo_v2.png" alt="VoteBridge">
+
+      <form id="loginForm" class="lg-form" autocomplete="on" novalidate>
+        <div><h1>Sign in</h1><p class="lead">Use the email and password your administrator set up for you.</p></div>
+        <div id="loginError" class="lg-msg err hidden" role="alert"></div>
+        <div class="lg-field"><label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" name="email" required autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="you@organisation.org"></div>
+        <div class="lg-field"><label for="loginPass">Password</label>
+          <div class="pw"><input type="password" id="loginPass" name="password" required autocomplete="current-password" placeholder="Your password"><button type="button" class="pw-toggle" data-for="loginPass" aria-pressed="false" data-nobusy>Show</button></div>
+          <div class="lg-warn hidden" id="capsWarn">Caps Lock is on</div></div>
+        <div class="lg-row"><label class="lg-check" for="loginRemember"><input type="checkbox" id="loginRemember" checked> Remember my email</label>
+          <button type="button" class="lg-link" id="toForgot" data-nobusy>Forgot password?</button></div>
+        <button class="btn btn-primary lg-btn" id="loginBtn" type="submit">Sign in</button>
+        <div class="lg-foot">Need an account? Ask a VoteBridge administrator to add you. Accounts are not self-service.</div>
+      </form>
+
+      <form id="forgotForm" class="lg-form hidden" novalidate>
+        <div><h1>Reset your password</h1><p class="lead">Enter your email and we will send you a verification code.</p></div>
+        <div id="forgotMsg" class="lg-msg err hidden" role="alert"></div>
+        <div class="lg-field"><label for="forgotEmail">Email</label>
+          <input type="email" id="forgotEmail" required autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="you@organisation.org"></div>
+        <button class="btn btn-primary lg-btn" id="forgotBtn" type="submit" data-busy="Sending code">Send code</button>
+        <button type="button" class="lg-link lg-back" id="forgotBack" data-nobusy></button>
+      </form>
+
+      <form id="codeForm" class="lg-form hidden" novalidate>
+        <div><h1>Enter the code</h1><p class="lead" id="sentText"></p></div>
+        <div id="codeMsg" class="lg-msg err hidden" role="alert"></div>
+        <div class="lg-field"><label for="otpCode">Verification code</label>
+          <input type="text" id="otpCode" class="lg-code" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="10" placeholder="123456"></div>
+        <button class="btn btn-primary lg-btn" id="codeBtn" type="submit" data-busy="Verifying">Verify code</button>
+        <div class="lg-row"><button type="button" class="lg-link" id="resendBtn" data-nobusy disabled>Send a new code</button><button type="button" class="lg-link" id="changeEmail" data-nobusy>Use a different email</button></div>
+        <div class="lg-hint">Can't find it? Check spam. Still nothing? Ask an administrator.</div>
+      </form>
+
+      <form id="newPassForm" class="lg-form hidden" novalidate>
+        <div><h1>Choose a new password</h1><p class="lead">Code accepted. Use at least 8 characters. After saving, you will be signed in.</p></div>
+        <div id="newMsg" class="lg-msg err hidden" role="alert"></div>
+        <div class="lg-field"><label for="newPass">New password</label>
+          <div class="pw"><input type="password" id="newPass" autocomplete="new-password" minlength="8" required><button type="button" class="pw-toggle" data-for="newPass" aria-pressed="false" data-nobusy>Show</button></div></div>
+        <div class="lg-field"><label for="newPass2">Confirm new password</label>
+          <div class="pw"><input type="password" id="newPass2" autocomplete="new-password" minlength="8" required><button type="button" class="pw-toggle" data-for="newPass2" aria-pressed="false" data-nobusy>Show</button></div>
+          <div class="lg-warn hidden" id="newMismatch">The two passwords do not match yet.</div></div>
+        <button class="btn btn-primary lg-btn" id="newBtn" type="submit" data-busy="Saving">Save new password</button>
+      </form>
+    </div>
+  </main>
+</div>
+
+<!-- ============ APP SHELL ============ -->
+<div id="app" class="app hidden">
+  <aside id="sidebar" class="sidebar">
+    <div class="side-top">
+      <div class="brand" id="sideBrand"></div>
+    </div>
+    <div class="side-label">ADMIN NAVIGATION</div>
+    <nav id="nav" class="nav"></nav>
+    <div class="side-foot">
+      <div class="who" id="whoSide"></div>
+    </div>
+  </aside>
+  <div id="overlay" class="overlay"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" aria-label="Toggle menu">
+        <svg viewBox="0 0 24 24" class="ic"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <form id="searchForm" class="search">
+        <input id="searchInput" type="search" placeholder="Search reports by reference, polling unit, location or barrier" aria-label="Search reports">
+      </form>
+      <div class="top-right">
+        <span id="rtDot" class="live-pill off" title="Connecting…" aria-live="polite"><i></i><b>OFFLINE</b><small></small></span>
+        <div class="user-menu" id="userMenu">
+          <button class="user-chip" id="userChip" aria-haspopup="true" aria-expanded="false">
+            <span class="avatar" id="userAvatar">A</span>
+            <span class="user-meta"><span class="user-name" id="userName">Admin</span><span class="role-badge" id="userRole">Admin</span></span>
+            <svg viewBox="0 0 24 24" class="ic chev"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="user-pop hidden" id="userPop" role="menu">
+            <div class="pop-head">
+              <span class="avatar avatar-lg" id="userAvatarLg">A</span>
+              <div><div class="pop-name" id="popName"></div><div class="pop-email" id="popEmail"></div></div>
+            </div>
+            <button class="pop-item" id="signOut" role="menuitem">
+              <svg viewBox="0 0 24 24" class="ic"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              Sign out
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="view" class="view" tabindex="-1"></main>
+  </div>
+</div>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head"><h2 id="modalTitle"></h2><button class="icon-btn" id="modalClose" aria-label="Close">✕</button></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/login.js"></script>
+<script src="js/assistant.js"></script>
+<script src="js/pages/overview.js"></script>
+<script src="js/pages/reports.js"></script>
+<script src="js/pages/units.js"></script>
+<script src="js/pages/assessments.js"></script>
+<script src="js/pages/assistance.js"></script>
+<script src="js/pages/cases.js"></script>
+<script src="js/pages/evidence.js"></script>
+<script src="js/pages/analytics.js"></script>
+<script src="js/pages/whatsapp.js"></script>
+<script src="js/pages/audit.js"></script>
+<script src="js/pages/team.js"></script>
+<script src="js/pages/settings.js"></script>
+<script src="js/pages/import.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
