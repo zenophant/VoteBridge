@@ -48,8 +48,8 @@ HTML, CSS and vanilla JavaScript, with the Inter font from Google Fonts. No fram
 ## Run locally
 
 ```bash
-git clone <your-repo-url>
-cd <your-repo-folder>
+git clone https://github.com/zenophant/VoteBridge.git
+cd VoteBridge
 python3 -m http.server 8000
 ```
 
