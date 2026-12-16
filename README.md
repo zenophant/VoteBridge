@@ -7,7 +7,7 @@ VoteBridge helps Nigerian voters check whether a polling unit is accessible, rep
 - **Live site:** https://votebridge-app.netlify.app
 - **Try the bot:** [Chat on WhatsApp](https://wa.me/2348132847932?text=Hi%20VoteBridge)
 
-![VoteBridge](og-image.jpg)
+![VoteBridge](https://votebridge-app.netlify.app/og-image.jpg)
 
 ## What you can do
 
