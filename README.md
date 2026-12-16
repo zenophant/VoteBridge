@@ -2,75 +2,162 @@
 
 **Report a polling-unit barrier in one WhatsApp chat.**
 
-VoteBridge helps Nigerian voters check whether a polling unit is accessible, report barriers such as stairs, missing ramps or narrow doors, request assistance, and track each report. There is no app to install.
+VoteBridge is a WhatsApp-first electoral accessibility platform designed to help Nigerian voters identify polling-unit accessibility information, report physical barriers, request assistance, and track submitted reports.
 
-- **Live site:** https://votebridge-app.netlify.app
-- **Try the bot:** [Chat on WhatsApp](https://wa.me/2348132847932?text=Hi%20VoteBridge)
+It makes electoral accessibility reporting easier through a familiar platform: WhatsApp. There is no separate app to install.
 
-![VoteBridge](https://votebridge-app.netlify.app/og-image.jpg)
+## Live Links
 
-## What you can do
+- **Live Website:** [https://votebridge-app.netlify.app/](https://votebridge-app.netlify.app/)
+- **WhatsApp Bot:** [https://wa.me/2348132847932?text=Hi%20VoteBridge](https://wa.me/2348132847932?text=Hi%20VoteBridge)
+- **Admin Dashboard:** [https://votebridge-admin.netlify.app/](https://votebridge-admin.netlify.app/)
 
-| Feature | How it works |
-| --- | --- |
-| Check a polling unit | Send its name or code (e.g. `20/12/10/013`). Close matches are suggested if you mistype. |
-| Report a barrier | Type it, send a voice note, and add photos with captions. |
-| Request assistance | Ask for help on election day; the request goes to the follow-up team. |
-| Track a report | Send `TRACK` followed by your reference (e.g. `TRACK VB-2026-441358`). |
-| Delete bot memory | Send `FORGET ME` to delete what the bot remembers about you. |
+## The Problem
 
-Supported languages: **English, Nigerian Pidgin, Hausa, Igbo and Yoruba**.
+Not every polling unit is accessible to everyone.
 
-Reports are reviewed before being marked verified. A person makes the final decision.
+Voters with disabilities and people with mobility challenges may encounter barriers such as:
 
-## This repository
+- Stairs without ramps.
+- Missing or inaccessible entrances.
+- Narrow doorways.
+- Difficult movement around polling locations.
+- Lack of available assistance.
 
-The VoteBridge web app: a single-page site that introduces the service and shows how a conversation works.
+Unfortunately, information about these barriers is not always easy to find or report.
 
-```
-.
-├── index.html     # Markup, styles, script and embedded images
-└── og-image.jpg   # Social sharing preview
-```
+VoteBridge aims to make that information easier to access and help create a clearer picture of accessibility challenges across polling units.
 
-### Highlights
+## Our Solution
 
-- Animated WhatsApp demo with typing, voice-note and photo scenes
-- Demo tabs for reporting, checking, tracking and local-language chats
-- Responsive layout with a frosted-glass header
-- Respects the reduced-motion setting
-- Open Graph and Twitter card metadata
+VoteBridge provides a simple WhatsApp-based experience where users can:
 
-### Built with
+- Check polling-unit accessibility information.
+- Report accessibility barriers.
+- Submit photos as supporting evidence.
+- Send voice notes to describe challenges.
+- Request assistance.
+- Track submitted reports.
+- Interact in their preferred supported language.
 
-HTML, CSS and vanilla JavaScript, with the Inter font from Google Fonts. No framework and no build step.
+The platform also provides an administrative dashboard for reviewing and managing submitted reports.
 
-## Run locally
+## Key Features
 
-```bash
-git clone https://github.com/zenophant/VoteBridge.git
-cd VoteBridge
-python3 -m http.server 8000
-```
+### 1. WhatsApp Accessibility Assistant
 
-Then open http://localhost:8000. You can also open `index.html` directly in a browser.
+Users can interact with VoteBridge directly through WhatsApp without downloading another application.
 
-## Deploy
+### 2. Polling-Unit Accessibility Lookup
 
-The site is static. On Netlify, drag the folder into the dashboard or connect the repository, with no build command and the repository root as the publish directory.
+Users can check available accessibility information about polling units.
 
-## The wider system
+### 3. Barrier Reporting
 
-The bot and review dashboard behind this site use:
+Users can report accessibility challenges, including:
 
-- **WhatsApp Cloud API** for messaging
-- **Supabase** (Postgres and Edge Functions) for data and server logic
-- **OpenRouter and Groq** for language understanding and voice transcription
-- **Cloudinary** for photo storage
+- Stairs without ramps.
+- Missing ramps.
+- Narrow doors.
+- Other physical accessibility barriers.
+
+### 4. Voice and Image Support
+
+Users can submit voice notes and photos to explain or provide evidence of accessibility challenges.
+
+### 5. Assistance Requests
+
+Users can request assistance when they encounter accessibility difficulties.
+
+### 6. Report Tracking
+
+Users can check the progress and status of submitted reports.
+
+### 7. Multilingual Support
+
+VoteBridge supports five languages:
+
+- English
+- Nigerian Pidgin
+- Hausa
+- Igbo
+- Yoruba
+
+### 8. Privacy Controls
+
+Users can send **FORGET ME** to request deletion of their bot-related memory.
+
+### 9. Administrative Dashboard
+
+The dashboard provides an interface for administrators to review and manage accessibility reports.
+
+**Dashboard:** [https://votebridge-admin.netlify.app/](https://votebridge-admin.netlify.app/)
+
+## How It Works
+
+1. A user opens the VoteBridge WhatsApp link.
+2. The user starts a conversation with the assistant.
+3. The user selects an available service, such as checking a polling unit, reporting a barrier, or requesting assistance.
+4. The user provides the requested information.
+5. VoteBridge processes and records the report.
+6. Reports can be reviewed through the administrative dashboard.
+7. Users can track their reports.
+
+## AI-Powered Interaction
+
+VoteBridge combines predefined conversational flows with AI-assisted language understanding.
+
+This hybrid approach helps the assistant understand user requests while keeping important reporting processes structured.
+
+The system also supports multilingual interactions and voice-note-based reporting.
+
+## System Architecture
+
+VoteBridge consists of three main interfaces and supporting services:
+
+| Component        | Purpose                                                |
+| ---------------- | ------------------------------------------------------ |
+| Public Website   | Introduces VoteBridge and its services.                |
+| WhatsApp Bot     | Handles user interactions and accessibility reporting. |
+| Admin Dashboard  | Supports administrative review and report management.  |
+| Supabase Backend | Provides database and backend functionality.           |
+
+## Technology Stack
+
+- **Frontend:** HTML, CSS, JavaScript
+- **Backend:** Supabase
+- **Database:** PostgreSQL
+- **Serverless Functions:** Supabase Edge Functions
+- **Messaging:** WhatsApp Cloud API
+- **AI Integration:** OpenRouter and Groq
+- **Media Storage:** Cloudinary
+- **Hosting:** Netlify and Azure App Service
+
+## Reporting and Verification
+
+VoteBridge is designed to support a review process for submitted accessibility reports.
+
+Reports may move through statuses such as:
+
+- `unassessed`
+- `reported`
+- `ai_flagged`
+- `verified`
+- `rejected`
+
+AI-assisted processing can help identify reports that may require attention, but human review remains important before a report is considered verified.
+
+A submitted report should not automatically be treated as confirmed information.
+
+## Our Mission
+
+To make electoral accessibility information easier to access, encourage reporting of polling-unit barriers, and support a more inclusive electoral experience for everyone.
+
+We believe every voter deserves the opportunity to participate without unnecessary physical barriers.
 
 ## Team
 
-Built by **Team Infinity**:
+**Team Infinity**
 
 - **Duke Chukwuka Nwabekee**
 - **Theophilus Xavier**
